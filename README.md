@@ -1,0 +1,86 @@
+# UTPNS: UTP Navigation System
+
+An Android app that helps students, staff and visitors find their way around the Universiti Teknologi PETRONAS (UTP) campus. Most buildings there are named by letter (Block N, Block L, Pocket D), which tells you nothing about what's inside, so the app maps department and venue names to directions and shows opening hours and contact details for selected points of interest (POI).
+
+Built with [MIT App Inventor](https://ai2a.appinventor.mit.edu/) as my final year project for the Bachelor of Information Technology at UTP (2018), supervised by Dr. Mohd Hilmi Hasan.
+
+## Paper
+
+> A. Amirruddin and M. H. Hasan, "Mobile Navigation Application for the University: A Case Study," *IJCSNS International Journal of Computer Science and Network Security*, vol. 18, no. 10, pp. 113–119, Oct. 2018.
+
+The paper covers the motivation, a survey of 148 students, staff and alumni (125 had been lost on campus at least once, 119 had arrived late because they could not find a venue), a comparison with Google Maps and Waze, and the app itself.
+
+## Screens
+
+```
+Screen1 (Login) ──► Main ──┬─► Directions → opens Google Maps navigation to the typed place
+       ▲                   ├─► About POI ──┬─► Info  (Information Resource Centre) ──► back to Main
+       │                   │               └─► Info2 (CSIMAL)                      ──► back to Main
+       └──── Logout ◄──────┴─► Logout
+```
+
+| Screen | What it does |
+|---|---|
+| `Screen1` | Login ID and password fields with a Login button |
+| `Main` | Campus image, a location text box, **Directions**, **About POI**, **History** and **Logout** |
+| `Info` | Information Resource Centre (IRC): normal and exam-week opening hours, phone, email |
+| `Info2` | CSIMAL (Centre for Student Internship, Mobility and Adjunct Lectureship): description, phone, email |
+| `Logout` | Confirmation message and a button back to login |
+
+**Directions** builds a `google.navigation:q=<text>` intent and hands it to Google Maps, so the actual routing and GPS tracking happen in Google Maps.
+
+**About POI** lists 13 places: Chancellor Hall, Main Hall UTP, Block 21 UTP, Information Resource Centre, HPC UTP, V1 to V6 (student villages), CSIMAL UTP and CETAL UTP.
+
+## Paper vs. what's in this source
+
+I lost the original drive with the full documentation, so this repo is rebuilt from the exported `.aia` project and the published paper. Where the two disagree, this is what the code actually does:
+
+| Feature described in the paper | State in this source |
+|---|---|
+| Login tied to the university login ID | UI only. The Login button opens `Main` without checking the ID or password. |
+| Directions to a campus location | Working, through Google Maps. You type the place name yourself; the POI list doesn't fill the text box. |
+| POI details | Only IRC and CSIMAL have detail screens. The other 11 entries in the list do nothing when picked. |
+| History of past locations | The button is disabled and its blocks are switched off. Not implemented. |
+| Continuous tracking | Left to Google Maps. |
+
+The paper also mentions Android Studio, a test server and a JustInMind prototype. None of those files survived, only the App Inventor project.
+
+## Project layout
+
+```
+youngandroidproject/project.properties   app name, version (1.0.3), icon, theme, min SDK 14
+src/appinventor/ai_afnanbs7/UTPNS/
+    <Screen>.scm                         screen layout (components and properties, JSON)
+    <Screen>.bky                         screen logic (Blockly XML)
+assets/                                  images used by the app
+tools/build.py                           checks the project and packs it into an .aia
+```
+
+`assets/MappingUTPcampusv5.jpg` (campus map) and `assets/11084987.jpg` (hall photo) are in the project but not used by any screen.
+
+## Build and run
+
+You need Python 3 and an MIT App Inventor account.
+
+1. Pack the project:
+
+   ```powershell
+   python tools/build.py
+   ```
+
+   This checks that every screen has its layout and blocks, every screen a block opens exists, and every image a screen uses is in `assets/`. Then it writes `dist/UTPNS.aia`.
+
+2. In App Inventor, go to **Projects → Import project (.aia) from my computer** and choose `dist/UTPNS.aia`.
+3. Run it with the **AI Companion** app on an Android phone (**Connect → AI Companion**), or build an APK with **Build → Android App (.apk)**.
+
+Directions need Google Maps installed on the phone.
+
+To save changes made in App Inventor back to this repo, export the project (**Projects → Export selected project (.aia)**) and unzip it over the repo root:
+
+```powershell
+Expand-Archive UTPNS.aia -DestinationPath . -Force
+```
+
+## Image credits
+
+The campus map is © Syahir Halim, and building photos belong to UTP. They are kept here only because the app references them.

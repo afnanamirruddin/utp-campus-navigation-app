@@ -1,0 +1,5 @@
+dist/
+*.aia
+*.apk
+*.pdf
+__pycache__/

@@ -3,3 +3,5 @@ dist/
 *.apk
 *.pdf
 __pycache__/
+Thumbs.db
+desktop.ini

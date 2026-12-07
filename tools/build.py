@@ -13,6 +13,12 @@ SCREENS = ROOT / "src/appinventor/ai_afnanbs7/UTPNS"
 PARTS = ["youngandroidproject", "src", "assets"]
 
 
+def load_form(scm):
+    """The screen's component tree from a .scm file."""
+    text = scm.read_text(encoding="utf-8")
+    return json.loads(re.search(r"\$JSON\s*(\{.*\})\s*\|#", text, re.S).group(1))["Properties"]
+
+
 def check():
     errors = []
     props = dict(
@@ -27,8 +33,7 @@ def check():
     assets = {p.name for p in (ROOT / "assets").iterdir()}
     used = {props["icon"]}
     for scm in SCREENS.glob("*.scm"):
-        form = json.loads(re.search(r"\$JSON\s*(\{.*\})\s*\|#", scm.read_text(encoding="utf-8"), re.S).group(1))
-        stack = [form["Properties"]]
+        stack = [load_form(scm)]
         while stack:
             c = stack.pop()
             used |= {c[k] for k in ("Picture", "Icon", "BackgroundImage", "Image") if k in c}
@@ -50,7 +55,7 @@ def pack():
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for part in PARTS:
             for f in sorted((ROOT / part).rglob("*")):
-                if f.is_file():
+                if f.is_file() and f.name not in ("Thumbs.db", "desktop.ini"):
                     z.write(f, f.relative_to(ROOT).as_posix())  # App Inventor needs forward slashes
     return out
 

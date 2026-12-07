@@ -4,6 +4,19 @@ An Android app that helps students, staff and visitors find their way around the
 
 Built with [MIT App Inventor](https://ai2a.appinventor.mit.edu/) as my final year project for the Bachelor of Information Technology at UTP (2018), supervised by Dr. Mohd Hilmi Hasan.
 
+<p>
+  <img src="docs/screens/Screen1.png" width="180" alt="Login screen">
+  <img src="docs/screens/Main.png" width="180" alt="Main screen">
+  <img src="docs/screens/Info.png" width="180" alt="IRC info screen">
+</p>
+
+*Previews drawn from the layout files, not phone screenshots.*
+
+## Documentation
+
+- [docs/interface.md](docs/interface.md): every screen, its components and what each button does, plus a short user guide
+- [docs/design.md](docs/design.md): problem, survey results, requirements, use case and flow diagrams, limitations and future work
+
 ## Paper
 
 > A. Amirruddin and M. H. Hasan, "Mobile Navigation Application for the University: A Case Study," *IJCSNS International Journal of Computer Science and Network Security*, vol. 18, no. 10, pp. 113–119, Oct. 2018.
@@ -54,6 +67,8 @@ src/appinventor/ai_afnanbs7/UTPNS/
     <Screen>.bky                         screen logic (Blockly XML)
 assets/                                  images used by the app
 tools/build.py                           checks the project and packs it into an .aia
+tools/render_screens.py                  redraws docs/screens/*.png from the layouts (needs Chrome or Edge)
+docs/                                    interface and design documentation
 ```
 
 `assets/MappingUTPcampusv5.jpg` (campus map) and `assets/11084987.jpg` (hall photo) are in the project but not used by any screen.
@@ -75,7 +90,11 @@ You need Python 3 and an MIT App Inventor account.
 
 Directions need Google Maps installed on the phone.
 
-To save changes made in App Inventor back to this repo, export the project (**Projects → Export selected project (.aia)**) and unzip it over the repo root:
+To save changes made in App Inventor back to this repo, export the project (**Projects → Export selected project (.aia)**), remove the old project folders so deleted screens and images don't come back, then unzip the export into the repo root:
+
+```powershell
+Remove-Item -Recurse -Force src, assets, youngandroidproject
+```
 
 ```powershell
 Expand-Archive UTPNS.aia -DestinationPath . -Force

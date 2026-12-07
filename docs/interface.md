@@ -1,6 +1,6 @@
 # Interface
 
-The app has five screens, all portrait, with a blue `#0070CC` background, white text and rounded translucent-blue buttons. Moving between screens uses a fade animation.
+This documents the FYP prototype as built (see the [README](../README.md#prototype-scope) for what it covers). The app has five screens, all portrait, with a blue `#0070CC` background, white text and rounded translucent-blue buttons. Moving between screens uses a fade animation.
 
 The images below are drawn from the layout files (`.scm`) by `tools/render_screens.py`, so they match the source exactly in content, colours and order. Fonts, spacing and the status bar are approximate, so treat them as previews rather than phone screenshots. Run `python tools/render_screens.py` after changing a layout to refresh them.
 
@@ -26,7 +26,7 @@ Opens when the app starts.
 | `PasswordTextBox1` | PasswordTextBox | Hint "Password", 90% width |
 | `Button1` | Button | "Login" |
 
-**Behaviour:** `Button1.Click` opens **Main**. The ID and password are never read, so any input (or none) gets in.
+**Behaviour:** `Button1.Click` opens **Main**. In the prototype the ID and password aren't checked yet, so any input (or none) gets in.
 
 ## Main
 
@@ -44,7 +44,7 @@ Opens when the app starts.
 
 - `Main.Initialize` fills the `about` list from the global variable `place`.
 - `ButtonDirections.Click` sets `ActivityStarter1.DataUri` to `google.navigation:q=` + `TextBox1.Text` and starts the activity.
-- `about.AfterPicking`: `Information Resource Centre` opens **Info** and `CSIMAL UTP` opens **Info2**. The other entries do nothing.
+- `about.AfterPicking`: `Information Resource Centre` opens **Info** and `CSIMAL UTP` opens **Info2**. The other entries have no page yet, so picking them does nothing.
 - `Logout.Click` opens **Logout**.
 - The `History.Click` handler and a few leftover blocks (`global locate`, unused setters) are switched off in the Blocks editor.
 

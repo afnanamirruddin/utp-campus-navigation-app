@@ -4,6 +4,8 @@ An Android app that helps students, staff and visitors find their way around the
 
 Built with [MIT App Inventor](https://ai2a.appinventor.mit.edu/) as my final year project for the Bachelor of Information Technology at UTP (2018), supervised by Dr. Mohd Hilmi Hasan.
 
+> **Status: prototype.** This is the proof of concept built within the 14-week FYP timeline. It shows the core idea working (campus places → Google Maps directions, plus POI info pages). Login, history and most POI pages were left as placeholders for later work. See [Prototype scope](#prototype-scope).
+
 <p>
   <img src="docs/screens/Screen1.png" width="180" alt="Login screen">
   <img src="docs/screens/Main.png" width="180" alt="Main screen">
@@ -44,17 +46,21 @@ Screen1 (Login) ──► Main ──┬─► Directions → opens Google Maps 
 
 **About POI** lists 13 places: Chancellor Hall, Main Hall UTP, Block 21 UTP, Information Resource Centre, HPC UTP, V1 to V6 (student villages), CSIMAL UTP and CETAL UTP.
 
-## Paper vs. what's in this source
+## Prototype scope
 
-I lost the original drive with the full documentation, so this repo is rebuilt from the exported `.aia` project and the published paper. Where the two disagree, this is what the code actually does:
+The FYP ran for 14 weeks, so the prototype focused on proving the main flow: pick or type a campus place, get directions, and read details about key venues. The paper describes the full design. This table shows how much of it the prototype covers.
 
-| Feature described in the paper | State in this source |
+The original drive with the full FYP documentation was lost, so this repo is rebuilt from the exported `.aia` project and the published paper.
+
+| Feature in the design | Prototype |
 |---|---|
-| Login tied to the university login ID | UI only. The Login button opens `Main` without checking the ID or password. |
-| Directions to a campus location | Working, through Google Maps. You type the place name yourself; the POI list doesn't fill the text box. |
-| POI details | Only IRC and CSIMAL have detail screens. The other 11 entries in the list do nothing when picked. |
-| History of past locations | The button is disabled and its blocks are switched off. Not implemented. |
-| Continuous tracking | Left to Google Maps. |
+| Directions to a campus location | ✅ Done, through Google Maps. The place name is typed in. |
+| POI details | 🟡 Sample pages for 2 venues (IRC, CSIMAL). The other 11 places are listed but have no page yet. |
+| Login with the university ID | 🟡 Screen mock-up only. Credentials aren't checked. |
+| History of past destinations | ⏳ Planned. The button is there but disabled. |
+| Continuous tracking | ✅ Handled by Google Maps during navigation. |
+
+Next steps are listed in [docs/design.md](docs/design.md#future-work).
 
 The paper also mentions Android Studio, a test server and a JustInMind prototype. None of those files survived, only the App Inventor project.
 

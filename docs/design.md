@@ -35,12 +35,12 @@ UTPNS doesn't try to replace Google Maps. It hands the routing to Google Maps an
 
 From the paper, based on common navigation-app features:
 
-| Requirement | Status in source |
+| Requirement | Prototype status |
 |---|---|
-| Sign in with the UTP login ID | UI only, nothing is checked |
+| Sign in with the UTP login ID | Screen mock-up, credentials not checked yet |
 | Directions to a campus location | Done, through Google Maps |
-| Information about points of interest | Done for 2 of 13 places (IRC, CSIMAL) |
-| History of past destinations, to pick again without retyping | Not done, button disabled |
+| Information about points of interest | Sample pages for 2 of 13 places (IRC, CSIMAL) |
+| History of past destinations, to pick again without retyping | Planned, button in place but disabled |
 | Continuous tracking of the user's position | Handled by Google Maps once navigation starts |
 | Simple, easy-to-understand interface | One main screen, five buttons |
 
@@ -58,7 +58,7 @@ flowchart LR
     classDef todo stroke-dasharray: 5 5,color:#888
 ```
 
-*View history* is dashed because it isn't implemented.
+*View history* is dashed because it is planned for after the prototype.
 
 ## Flow
 
@@ -82,12 +82,15 @@ flowchart TD
 
 The paper lists: MIT App Inventor (used for the final app), Android Studio (looked at as an alternative), JustInMind (UI prototype), a test Android phone, a test server, and a development PC. Only the App Inventor project survived. No prototype files or server code remain.
 
-## Limitations and future work
+## Future work
 
-- **Login isn't connected to anything.** It should check the ID against the university's sign-in service or be removed.
-- **Picking a POI doesn't fill in the destination.** Copying the picked name into the location box (or straight into the navigation intent) would save typing and avoid misspelt searches.
-- **Only 2 of 13 POIs have info pages.** The rest need content. A list of records (name, block, hours, contact, photo) would scale better than one screen per place.
-- **History** was planned but never built. App Inventor's `TinyDB` could store recent destinations.
-- **Navigation relies on Google Maps search.** Searches by typed text can land on the wrong place. Using fixed coordinates for each POI (`google.navigation:q=<lat>,<lng>`) would be reliable.
-- **Screens stack up.** Buttons open new copies of screens instead of closing the current one (see [interface.md](interface.md#a-note-on-screen-switching)).
-- **Android only**, as noted in the paper.
+The prototype was scoped to the 14-week FYP. These are the next steps to turn it into a finished app:
+
+- **Connect login** to the university's sign-in service. The prototype has the screen only.
+- **Fill in the destination from the POI list.** Copying the picked name into the location box saves typing and avoids misspelt searches. That's one block in `about.AfterPicking`.
+- **Add the remaining 11 POI pages.** A list of records (name, block, hours, contact, photo) would scale better than one screen per place.
+- **Build History.** App Inventor's `TinyDB` can store recent destinations.
+- **Check the input before navigating.** Show a notice when the location box is empty instead of sending an empty search.
+- **Use fixed coordinates for each POI** (`google.navigation:q=<lat>,<lng>`) so a search by typed text can't land on the wrong place.
+- **Close screens on Return** instead of opening new copies (see [interface.md](interface.md#a-note-on-screen-switching)), and delete the switched-off blocks left over from development.
+- **iOS support.** The prototype targets Android only, as noted in the paper.
